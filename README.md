@@ -34,17 +34,31 @@ The project uses three related tables:
 
 ## Requirements
 - MySQL Server 8.0 or later
-- MySQL Workbench or another MySQL client
+- MySQL Workbench
 
 ## How to Run
-1. Open MySQL Workbench and connect to your MySQL server.
-2. Open and execute `database_setup.sql` from top to bottom. This creates and selects `library_management_system`, creates the tables, inserts sample data, and creates the stored procedures.
-3. Open and execute `operations_and_tracking.sql` to run the sample operations and tracking queries.
-4. To test issuing a book manually, run `CALL issue_book(1, 2);`.
-5. To return a transaction, use its actual transaction ID, for example `CALL return_book(1);` only if transaction ID `1` exists and is currently issued.
-6. Run the SELECT queries to inspect the results.
 
-Run the setup script before the operations script. The setup script is intended for a fresh database; if you need to run it again, remove the existing database first or adapt the setup statements to avoid duplicate database/table errors.
+1. Open **MySQL Workbench** and connect to your MySQL server.
+
+2. Open the `database_setup.sql` file and execute the script from top to bottom. This will:
+   - Create the `library_management_system` database.
+   - Create the `books`, `members`, and `transactions` tables.
+   - Insert sample book and member records.
+   - Create the stored procedures for issuing and returning books.
+
+3. Open the `operations_and_tracking.sql` file and execute it to perform sample database operations and view tracking reports.
+
+4. To test issuing a book manually, execute:
+   CALL issue_book(1, 2);
+   
+5. To return an issued book, use its actual transaction ID. For example:
+   CALL return_book(1);
+
+   Make sure transaction ID `1` exists and its status is `Issued`.
+
+6. Execute the relevant `SELECT` queries to verify book availability, issue and return records, overdue books, and transaction history.
+
+**Note:** Run `database_setup.sql` before `operations_and_tracking.sql`. If you execute the setup script again, it may recreate the database and reset the sample data.
 
 ## Notes
 - The issue procedure sets the due date to 14 days after the issue date.
